@@ -1,0 +1,103 @@
+
+#include <stdio.h>
+#define MAX 50              /* maximum number of students */
+int main()
+{
+    int roll[MAX];          /* roll numbers */
+    char name[MAX][30];     /* student names */
+    int present[MAX];       /* days present of each student */
+    int count = 0;          /* students stored so far */
+    int totalDays = 0;      /* days for which attendance is taken */
+    int choice, i, r, found;
+    char ch;
+    do
+    {
+        /* display the menu and read the choice */
+        printf("\n===== ATTENDANCE REGISTER =====\n");
+        printf("1. Add student\n");
+        printf("2. Mark today's attendance\n");
+        printf("3. View all students\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice)
+        {
+            case 1:
+                /* ---- Add student ---- */
+                if (count >= MAX)
+                {
+                    printf("Register is full\n");
+                    break;
+                }
+                printf("Enter roll number: ");
+                scanf("%d", &r);
+                /* add-on: reject a duplicate roll number */
+                found = 0;
+                for (i = 0; i < count; i++)
+                {
+                    if (roll[i] == r)
+                    {
+                        found = 1;
+                    }
+                }
+                if (found == 1)
+                {
+                    printf("Roll number already exists\n");
+                    break;
+                }
+                roll[count] = r;
+                printf("Enter name: ");
+                scanf("%29s", name[count]);
+                present[count] = 0;
+                count++;
+                printf("Student added. S.No. %d\n", count);
+                break;
+            case 2:
+                /* ---- Mark one day's attendance ---- */
+                if (count == 0)
+                {
+                    printf("No students found\n");
+                    break;
+                }
+                printf("\nMark attendance (P or A)\n");
+                for (i = 0; i < count; i++)
+                {
+                    printf("%d %s : ", roll[i], name[i]);
+                    scanf(" %c", &ch);
+                    /* add-on: accept only P or A */
+                    while (ch != 'P' && ch != 'p' && ch != 'A' && ch != 'a')
+                    {
+                        printf("Enter only P or A: ");
+                        scanf(" %c", &ch);
+                    }
+                    if (ch == 'P' || ch == 'p')
+                    {
+                        present[i]++;
+                    }
+                }
+                totalDays++;
+                printf("Attendance marked for day %d\n", totalDays);
+                break;
+            case 3:
+                /* ---- View all students with days present ---- */
+                if (count == 0)
+                {
+                    printf("No students found\n");
+                    break;
+                }
+                printf("\nS.No  Roll  Name          Present\n");
+                for (i = 0; i < count; i++)
+                {
+                    printf("%-5d %-5d %-13s %d / %d\n",
+                           i + 1, roll[i], name[i], present[i], totalDays);
+                }
+                break;
+            case 4:
+                printf("Exiting Attendance Register\n");
+                break;
+            default:
+                printf("Invalid choice. Try again\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
